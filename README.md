@@ -6,6 +6,7 @@ Live site: https://taherms.github.io/hakimi-pdf-tools/
 
 ## What it does
 
+- **Scan:** capture single or bulk pages with the camera or add photos, apply Magic Color/Document/Black & White/Grayscale/Vivid/Warm/Cool/Invert filters with brightness/contrast, reorder/rotate pages, and export as PDF
 - **Organize:** merge, split, extract, remove, reorder, rotate, add blank pages, resize and crop PDFs
 - **Optimize:** compress, flatten, repair/rebuild, edit metadata and unlock PDFs you are authorized to open
 - **Convert to PDF:** images, Word `.docx`, Excel `.xlsx/.xls/.csv`, PowerPoint `.pptx`, text/Markdown/HTML/CSV/JSON

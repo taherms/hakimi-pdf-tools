@@ -82,6 +82,37 @@ h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(38px,6vw,68px);li
 .note{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.55;background:#fffaf0;border:1px solid var(--line);border-radius:15px;padding:13px 15px}
 .sigwrap{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden}
 #sigCanvas{display:block;width:100%;height:170px;touch-action:none;background:linear-gradient(#fff,#fffdf6)}
+
+.scanner{display:none;margin-top:16px;border:1px solid var(--line);border-radius:22px;background:#fffdf6;padding:16px}
+.scanner.open{display:block}
+.scan-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px}
+.camera-box{position:relative;background:#071f19;border-radius:18px;overflow:hidden;min-height:340px;display:grid;place-items:center;color:#dcefe7;text-align:center}
+.camera-box video{width:100%;height:100%;max-height:560px;object-fit:cover;display:none;background:#000}
+.camera-box.live video{display:block}.camera-box.live .camera-empty{display:none}
+.camera-empty{padding:34px 22px;line-height:1.55}.camera-empty .big{font-size:52px}
+.doc-guide{position:absolute;inset:7% 9%;border:3px solid rgba(243,214,123,.95);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.18);pointer-events:none;display:none}
+.camera-box.live .doc-guide{display:block}
+.scan-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.scan-controls select{border:1px solid var(--line);border-radius:999px;padding:11px 13px;background:#fff;font-weight:700;color:var(--emerald)}
+.capture-btn{width:72px;height:72px;border-radius:50%;border:5px solid var(--gold);background:#fff;color:var(--emerald);font-size:28px;box-shadow:0 10px 24px rgba(6,63,51,.22)}
+.capture-btn:disabled{opacity:.45}
+.scan-editor{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.scan-editor h3{margin:0 0 10px;color:var(--emerald)}
+.scan-preview{width:100%;max-height:420px;object-fit:contain;background:#f4efe2;border:1px solid var(--line);border-radius:14px;display:none}
+.scan-preview.show{display:block}
+.scan-empty{color:var(--muted);line-height:1.55;background:var(--soft);border-radius:14px;padding:18px;text-align:center}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filter-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:750;color:var(--emerald)}
+.filter-chip.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.scan-sliders{display:grid;gap:10px;margin-top:10px}.scan-sliders label{font-size:13px;font-weight:750;color:var(--emerald);display:grid;gap:5px}
+.scan-sliders input{width:100%;accent-color:var(--emerald2)}
+.scan-pages{display:flex;gap:11px;overflow-x:auto;padding:14px 2px 4px}
+.scan-thumb{flex:0 0 104px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:6px;text-align:center;color:var(--muted);font-size:12px;font-weight:750}
+.scan-thumb.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.scan-thumb img{width:100%;height:118px;object-fit:cover;border-radius:9px;background:#f4efe2;display:block;margin-bottom:6px}
+.scan-page-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:820px){.scan-grid{grid-template-columns:1fr}.camera-box{min-height:300px}}
+
 .roadmap{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.card h3{margin:0 0 8px;color:var(--emerald)}.card p,.card li{color:var(--muted);line-height:1.55;font-size:14px}.card ul{margin:8px 0 0;padding-left:19px}
 footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1.6}
@@ -97,16 +128,16 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
 <body>
 <header class="topbar"><div class="topbar-in">
   <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span class="logo">ح</span><span><b>Hakimi PDF Tools</b><span>by Hakimi iTech · Mississauga, Canada</span></span></a>
-  <div class="top-actions"><span class="pill privacy">🔒 Files stay on your device</span><span class="pill">v1.0.1</span><button class="icon-btn" id="aboutBtn" aria-label="About">ⓘ</button></div>
+  <div class="top-actions"><span class="pill privacy">🔒 Files stay on your device</span><span class="pill">v1.1.0</span><button class="icon-btn" id="aboutBtn" aria-label="About">ⓘ</button></div>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">Free · Private · No sign-up</div>
     <h1>Every PDF tool you need, in one place.</h1>
-    <p>Convert Word, Excel, PowerPoint and images to PDF — and PDFs back again. Merge, split, compress, edit, sign, redact and OCR without uploading your documents to a server.</p>
+    <p>Scan documents with your camera, convert Word, Excel, PowerPoint and images to PDF — and PDFs back again. Merge, split, compress, edit, sign, redact and OCR without uploading your documents to a server.</p>
     <div class="trust"><span class="pill">✓ Runs in your browser</span><span class="pill">✓ No watermark</span><span class="pill">✓ Works on phone & PC</span><span class="pill">✓ Installable PWA</span></div>
-    <div class="searchbox"><input id="search" type="search" placeholder="Search tools — try “merge”, “Word”, “compress”, “sign”…" aria-label="Search tools"></div>
+    <div class="searchbox"><input id="search" type="search" placeholder="Search tools — try “scan”, “merge”, “Word”, “compress”, “sign”…" aria-label="Search tools"></div>
   </section>
 
   <nav class="filters" id="filters" aria-label="Tool categories"></nav>
@@ -126,6 +157,49 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
         <input class="sr" type="file" id="fileInput">
       </div>
       <div class="filelist" id="fileList"></div>
+
+      <section class="scanner" id="scannerPanel" aria-label="Document scanner">
+        <div class="scan-grid">
+          <div>
+            <div class="camera-box" id="cameraBox">
+              <video id="scanVideo" playsinline muted></video>
+              <div class="doc-guide" aria-hidden="true"></div>
+              <div class="camera-empty"><div class="big">📷</div><b>Scan documents with your camera</b><br>Capture one page or keep capturing for a multi-page PDF. Camera images stay on this device.</div>
+            </div>
+            <div class="scan-controls">
+              <button class="btn gold" id="startCameraBtn" type="button">Start camera</button>
+              <button class="capture-btn" id="captureBtn" type="button" disabled aria-label="Capture page">●</button>
+              <select id="captureMode" aria-label="Capture mode"><option value="bulk">Bulk capture</option><option value="single">Single capture</option></select>
+              <button class="btn ghost" id="switchCameraBtn" type="button" disabled>Switch camera</button>
+              <button class="btn ghost" id="torchBtn" type="button" disabled>Flash</button>
+              <button class="btn ghost" id="stopCameraBtn" type="button" disabled>Stop</button>
+            </div>
+            <div class="scan-controls">
+              <button class="btn ghost" id="addScanPhotosBtn" type="button">Add photos instead</button>
+              <input class="sr" type="file" id="scanPhotoInput" accept="image/*" multiple>
+              <span id="scanCount" style="color:var(--muted);font-size:13px">No pages captured yet</span>
+            </div>
+          </div>
+          <div class="scan-editor">
+            <h3>Page editor</h3>
+            <img class="scan-preview" id="scanPreview" alt="Selected scanned page preview">
+            <div class="scan-empty" id="scanEmpty">Capture or add a page, then choose a filter here.</div>
+            <div class="filter-chips" id="scanFilters"></div>
+            <div class="scan-sliders">
+              <label>Brightness <input type="range" id="scanBrightness" min="-60" max="60" value="0"></label>
+              <label>Contrast <input type="range" id="scanContrast" min="-60" max="80" value="0"></label>
+            </div>
+            <div class="scan-page-actions">
+              <button class="btn ghost" id="applyFilterAllBtn" type="button">Apply filter to all</button>
+              <button class="btn ghost" id="rotateScanBtn" type="button">Rotate page</button>
+              <button class="btn ghost" id="moveScanLeftBtn" type="button">← Move</button>
+              <button class="btn ghost" id="moveScanRightBtn" type="button">Move →</button>
+              <button class="btn ghost" id="deleteScanBtn" type="button">Delete page</button>
+            </div>
+          </div>
+        </div>
+        <div class="scan-pages" id="scanPages"></div>
+      </section>
       <div class="options" id="options"></div>
       <div class="actions">
         <button class="btn" id="runBtn" type="button">Run tool</button>
@@ -148,12 +222,12 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
     <div class="card"><h3>🗺️ Coming next</h3><ul><li>Visual page editor & thumbnails</li><li>Password-protect PDF (qpdf WASM)</li><li>Form filling & annotation tools</li><li>Optional LibreOffice backend for exact Office conversion</li></ul></div>
   </section>
 </main>
-<footer>Developed by <b>Taher Shabbiri — Hakimi iTech</b>, Mississauga, Canada<br><a href="https://github.com/taherms/hakimi-pdf-tools" target="_blank" rel="noopener">GitHub repository</a> · Hakimi PDF Tools v1.0.1</footer>
+<footer>Developed by <b>Taher Shabbiri — Hakimi iTech</b>, Mississauga, Canada<br><a href="https://github.com/taherms/hakimi-pdf-tools" target="_blank" rel="noopener">GitHub repository</a> · Hakimi PDF Tools v1.1.0</footer>
 
 <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div class="modal-card">
     <h2 id="aboutTitle">About Hakimi PDF Tools</h2>
-    <p><b>Version 1.0.1</b> · Developed by Taher Shabbiri — Hakimi iTech, Mississauga, Canada.</p>
+    <p><b>Version 1.1.0</b> · Developed by Taher Shabbiri — Hakimi iTech, Mississauga, Canada.</p>
     <p>A free, private PDF toolkit by Hakimi iTech, hosted on GitHub Pages and processed entirely in your browser.</p>
     <h3>Security & privacy</h3>
     <ul>
@@ -169,7 +243,7 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
 
 <script>
 'use strict';
-const VERSION='1.0.1';
+const VERSION='1.1.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtSize=n=>{if(!Number.isFinite(n))return'';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${u[i]}`};
@@ -202,6 +276,7 @@ const TOOLS=[
  {id:'metadata',cat:'Optimize',icon:'🏷️',title:'Edit metadata',desc:'Set or clear title, author, subject and keywords.',accept:'.pdf,application/pdf',multiple:false,min:1,fields:[{key:'title',label:'Title',type:'text',value:''},{key:'author',label:'Author',type:'text',value:''},{key:'subject',label:'Subject',type:'text',value:''},{key:'keywords',label:'Keywords (comma separated)',type:'text',value:''},{key:'clear',label:'Clear existing metadata instead',type:'checkbox',value:false},F.output]},
  {id:'unlock',cat:'Optimize',icon:'🔓',title:'Unlock PDF',desc:'Remove password protection from a PDF you can open.',accept:'.pdf,application/pdf',multiple:false,min:1,fields:[{key:'password',label:'PDF password (if asked)',type:'password',value:'',help:'Used only in this browser tab; never stored or sent.'},F.output],note:'Only unlock documents you own or are authorized to access.'},
 
+ {id:'scan',cat:'Scan',icon:'📷',title:'Scan to PDF',desc:'Capture single or bulk pages with your camera, apply document filters, and export as PDF.',accept:'image/*',multiple:true,min:0,fields:[{key:'defaultFilter',label:'Default filter for new pages',type:'select',value:'magic',options:[['magic','Magic Color'],['original','Original'],['document','Document'],['bw','Black & White'],['gray','Grayscale'],['vivid','Vivid'],['warm','Warm'],['cool','Cool']]},F.pageSize,F.margin,{key:'quality',label:'Export quality',type:'select',value:'balanced',options:[['small','Small file'],['balanced','Balanced'],['high','High quality']]},F.output],note:'Camera permission is requested only when you tap Start camera. Captured pages are processed and exported locally; nothing is uploaded.'},
  {id:'imagesToPdf',cat:'Convert to PDF',icon:'🖼️',title:'Images to PDF',desc:'JPG, PNG, WebP, GIF or BMP images into one PDF.',accept:'image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp',multiple:true,min:1,fields:[F.pageSize,F.margin,{key:'fit',label:'Image fit',type:'select',value:'contain',options:[['contain','Fit whole image'],['fill','Fill page (may crop)']]},F.output]},
  {id:'docxToPdf',cat:'Convert to PDF',icon:'📘',title:'Word to PDF',desc:'Convert .docx documents to PDF in your browser.',accept:'.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document',multiple:false,min:1,fields:[F.pageSize,F.output],note:'Best-effort conversion. Complex Word layouts, floating objects and exact fonts may differ. Legacy .doc is not supported.'},
  {id:'xlsxToPdf',cat:'Convert to PDF',icon:'📗',title:'Excel to PDF',desc:'Convert .xlsx, .xls or .csv sheets to PDF tables.',accept:'.xlsx,.xls,.csv',multiple:false,min:1,fields:[{key:'orientation',label:'Orientation',type:'select',value:'landscape',options:[['landscape','Landscape'],['portrait','Portrait']]},F.output],note:'Each sheet is rendered as tables. Charts, print areas and exact Excel formatting are not preserved.'},
@@ -243,8 +318,9 @@ const TOOLS=[
    F.output],note:'First OCR run downloads the language model and can take a while, especially on phones.'},
  {id:'compare',cat:'Edit & sign',icon:'⚖️',title:'Compare PDFs',desc:'Compare extracted text in two PDFs and download a report.',accept:'.pdf,application/pdf',multiple:true,min:2,max:2,fields:[F.output],note:'Text comparison only; visual/layout differences are not detected.'},
 ];
-const CATS=['All','Organize','Convert to PDF','Convert from PDF','Optimize','Edit & sign'];
+const CATS=['All','Scan','Organize','Convert to PDF','Convert from PDF','Optimize','Edit & sign'];
 let currentTool=null, files=[], activeCat='All', resultUrl=null, sigDrawn=false;
+let scanPages=[], selectedScan=0, scanStream=null, scanFacing='environment', scanTorch=false;
 
 function renderFilters(){
   $('#filters').innerHTML=CATS.map(c=>`<button class="filter ${c===activeCat?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
@@ -266,13 +342,14 @@ function fieldHtml(f){
   return `<div class="field"><label for="${id}">${esc(f.label)}</label><input type="${f.type}" id="${id}" value="${esc(f.value??'')}" placeholder="${esc(f.placeholder||'')}" ${f.min!==undefined?`min="${f.min}"`:''} ${f.max!==undefined?`max="${f.max}"`:''}>${f.help?`<small>${esc(f.help)}</small>`:''}</div>`;
 }
 function selectTool(id){
-  currentTool=TOOLS.find(t=>t.id===id); files=[]; sigDrawn=false; clearResult(); setStatus('');
+  stopScannerCamera(); currentTool=TOOLS.find(t=>t.id===id); files=[]; sigDrawn=false; clearResult(); setStatus('');
   $('#wsTitle').textContent=currentTool.title; $('#wsDesc').textContent=currentTool.desc; $('#dropIcon').textContent=currentTool.icon;
   $('#dropTitle').textContent=currentTool.multiple?'Drop files here':'Drop your file here';
   $('#dropHint').textContent=`Accepted: ${currentTool.accept.replaceAll('application/','').replaceAll('image/*','images')} · processed on this device`;
   $('#toolNote').textContent=currentTool.note||'Your file stays on this device. Keep the original and verify the downloaded result.';
   const input=$('#fileInput'); input.accept=currentTool.accept; input.multiple=!!currentTool.multiple; input.value='';
   $('#options').innerHTML=(currentTool.fields||[]).map(fieldHtml).join('');
+  const isScan=currentTool.id==='scan'; $('#drop').classList.toggle('hidden',isScan); $('#fileList').classList.toggle('hidden',isScan); $('#scannerPanel').classList.toggle('open',isScan); $('#runBtn').textContent=isScan?'Export PDF':'Run tool'; if(isScan)renderScanner();
   $('#workspace').classList.add('open'); renderFiles(); initSignature();
   $('#workspace').scrollIntoView({behavior:'smooth',block:'start'});
   history.replaceState(null,'','#'+id);
@@ -285,11 +362,13 @@ function renderFiles(){
   $$('#fileList [data-remove]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.remove,1);renderFiles()});
   $$('#fileList [data-move]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.move;if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];renderFiles()});
   const need=currentTool?currentTool.min||1:1;
+  if(currentTool?.id==='scan'){$('#readyText').textContent=scanPages.length?`${scanPages.length} scanned page${scanPages.length>1?'s':''} ready to export`:'Capture or add at least 1 page';$('#runBtn').disabled=!scanPages.length;return}
   $('#readyText').textContent=currentTool?(files.length>=need?`${files.length} file${files.length>1?'s':''} ready`:`Add at least ${need} file${need>1?'s':''}`):'';
   $('#runBtn').disabled=!currentTool||files.length<need;
 }
 function addFiles(list){
   if(!currentTool)return;
+  if(currentTool.id==='scan'){addScanFiles(list);return}
   let incoming=[...list];
   if(!currentTool.multiple)incoming=incoming.slice(0,1);
   if(currentTool.max)incoming=incoming.slice(0,currentTool.max);
@@ -487,10 +566,132 @@ async function makeDocx(pages,pageHeadings=true){
   return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
 
+
+const SCAN_FILTERS=[['original','Original'],['magic','Magic Color'],['document','Document'],['bw','Black & White'],['gray','Grayscale'],['vivid','Vivid'],['warm','Warm'],['cool','Cool'],['invert','Invert']];
+function clamp255(v){return Math.max(0,Math.min(255,v))}
+function applyScanFilter(canvas,filter,brightness=0,contrast=0){
+  const ctx=canvas.getContext('2d'); const img=ctx.getImageData(0,0,canvas.width,canvas.height); const d=img.data;
+  const cFactor=(259*(contrast+255))/(255*(259-contrast));
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i],g=d[i+1],b=d[i+2];
+    const lum=.299*r+.587*g+.114*b;
+    if(filter==='gray'){r=g=b=lum}
+    else if(filter==='document'){let v=(lum-128)*1.45+150;r=g=b=v}
+    else if(filter==='bw'){let v=(lum-128)*1.55+142;v=v>168?255:v<92?0:(v-92)*255/76;r=g=b=v}
+    else if(filter==='magic'){
+      r=(r-128)*1.22+142;g=(g-128)*1.22+142;b=(b-128)*1.22+142;
+      const avg=(r+g+b)/3;r=avg+(r-avg)*1.22;g=avg+(g-avg)*1.22;b=avg+(b-avg)*1.22;
+      const bright=Math.max(r,g,b);if(bright>205){const boost=1+(bright-205)/180;r*=boost;g*=boost;b*=boost}
+    }
+    else if(filter==='vivid'){const avg=(r+g+b)/3;r=avg+(r-avg)*1.55;g=avg+(g-avg)*1.55;b=avg+(b-avg)*1.55;r=(r-128)*1.12+134;g=(g-128)*1.12+134;b=(b-128)*1.12+134}
+    else if(filter==='warm'){r*=1.12;g*=1.03;b*=.86}
+    else if(filter==='cool'){r*=.88;g*=1.02;b*=1.14}
+    else if(filter==='invert'){r=255-r;g=255-g;b=255-b}
+    d[i]=clamp255(cFactor*(r-128)+128+brightness);
+    d[i+1]=clamp255(cFactor*(g-128)+128+brightness);
+    d[i+2]=clamp255(cFactor*(b-128)+128+brightness);
+  }
+  ctx.putImageData(img,0,0); return canvas;
+}
+function renderScanCanvas(page,maxSide=2200){
+  const src=page.canvas; const scale=Math.min(1,maxSide/Math.max(src.width,src.height));
+  const sw=Math.max(1,Math.round(src.width*scale)),sh=Math.max(1,Math.round(src.height*scale));
+  const rotated=page.rotation%180!==0;
+  const canvas=document.createElement('canvas');canvas.width=rotated?sh:sw;canvas.height=rotated?sw:sh;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(page.rotation*Math.PI/180);ctx.drawImage(src,-sw/2,-sh/2,sw,sh);ctx.restore();
+  return applyScanFilter(canvas,page.filter,page.brightness,page.contrast);
+}
+function addScanCanvas(canvas,name='Scanned page'){
+  scanPages.push({canvas,name,filter:opt('defaultFilter','magic')||'magic',brightness:0,contrast:0,rotation:0});
+  selectedScan=scanPages.length-1; clearResult(); renderScanner(); renderFiles();
+}
+async function addScanFiles(list){
+  const images=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpg|jpeg|png|webp|bmp|gif)$/i.test(f.name));
+  if(!images.length){setStatus('Please choose image files to add as scanned pages.',true);return}
+  setStatus(`Adding ${images.length} page${images.length>1?'s':''}…`);
+  for(const file of images){try{addScanCanvas(await imageFileToCanvas(file,2600),file.name)}catch(e){setStatus(e.message,true)}}
+  setStatus(`${scanPages.length} page${scanPages.length>1?'s':''} ready. Choose filters, then Export PDF.`);
+}
+function renderScanner(){
+  const panel=$('#scannerPanel'); if(!panel)return;
+  $('#scanCount').textContent=scanPages.length?`${scanPages.length} page${scanPages.length>1?'s':''} captured`:'No pages captured yet';
+  const page=scanPages[selectedScan];
+  $('#scanFilters').innerHTML=SCAN_FILTERS.map(([id,label])=>`<button type="button" class="filter-chip ${page&&page.filter===id?'active':''}" data-scan-filter="${id}" ${page?'':'disabled'}>${label}</button>`).join('');
+  $$('#scanFilters [data-scan-filter]').forEach(b=>b.onclick=()=>{if(!page)return;page.filter=b.dataset.scanFilter;clearResult();renderScanner()});
+  $('#scanBrightness').value=page?page.brightness:0; $('#scanContrast').value=page?page.contrast:0;
+  $('#scanBrightness').disabled=$('#scanContrast').disabled=!page;
+  ['applyFilterAllBtn','rotateScanBtn','moveScanLeftBtn','moveScanRightBtn','deleteScanBtn'].forEach(id=>$('#'+id).disabled=!page);
+  if(page){
+    $('#scanPreview').src=renderScanCanvas(page,900).toDataURL('image/jpeg',.86);
+    $('#scanPreview').classList.add('show');$('#scanEmpty').classList.add('hidden');
+  }else{
+    $('#scanPreview').removeAttribute('src');$('#scanPreview').classList.remove('show');$('#scanEmpty').classList.remove('hidden');
+  }
+  $('#scanPages').innerHTML=scanPages.map((p,i)=>`<button type="button" class="scan-thumb ${i===selectedScan?'active':''}" data-scan-page="${i}"><img src="${renderScanCanvas(p,240).toDataURL('image/jpeg',.72)}" alt="">Page ${i+1}<br>${esc(SCAN_FILTERS.find(f=>f[0]===p.filter)?.[1]||p.filter)}</button>`).join('');
+  $$('#scanPages [data-scan-page]').forEach(b=>b.onclick=()=>{selectedScan=+b.dataset.scanPage;renderScanner()});
+}
+async function startScannerCamera(){
+  if(!navigator.mediaDevices?.getUserMedia){setStatus('Camera is not available in this browser. Use “Add photos instead”.',true);return}
+  stopScannerCamera();
+  try{
+    setStatus('Requesting camera permission…');
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:scanFacing},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    const video=$('#scanVideo');video.srcObject=scanStream;await video.play();
+    $('#cameraBox').classList.add('live');
+    $('#captureBtn').disabled=false;$('#switchCameraBtn').disabled=false;$('#stopCameraBtn').disabled=false;$('#startCameraBtn').textContent='Camera on';
+    const track=scanStream.getVideoTracks()[0];const caps=track.getCapabilities?track.getCapabilities():{};
+    $('#torchBtn').disabled=!caps.torch;scanTorch=false;$('#torchBtn').textContent='Flash';
+    setStatus($('#captureMode').value==='single'?'Camera ready. Capture one page.':'Bulk mode: capture page after page, then Export PDF.');
+  }catch(e){
+    setStatus('Camera permission was not granted or no camera was found. You can still use “Add photos instead”.',true);
+  }
+}
+function stopScannerCamera(){
+  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+  const video=$('#scanVideo');if(video)video.srcObject=null;
+  const box=$('#cameraBox');if(box)box.classList.remove('live');
+  ['captureBtn','switchCameraBtn','torchBtn','stopCameraBtn'].forEach(id=>{const el=$('#'+id);if(el)el.disabled=true});
+  const start=$('#startCameraBtn');if(start)start.textContent='Start camera';scanTorch=false;
+}
+function captureScanPage(){
+  const video=$('#scanVideo');
+  if(!scanStream||!video.videoWidth){setStatus('Start the camera first.',true);return}
+  const maxSide=2400;const scale=Math.min(1,maxSide/Math.max(video.videoWidth,video.videoHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.round(video.videoWidth*scale);canvas.height=Math.round(video.videoHeight*scale);
+  canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+  addScanCanvas(canvas,`Scanned page ${scanPages.length+1}`);
+  if($('#captureMode').value==='single'){stopScannerCamera();setStatus('Page captured. Choose a filter, then Export PDF.')}
+  else setStatus(`Page ${scanPages.length} captured. Keep capturing or Export PDF.`);
+}
+async function toggleScanTorch(){
+  const track=scanStream?.getVideoTracks()[0];if(!track)return;
+  try{scanTorch=!scanTorch;await track.applyConstraints({advanced:[{torch:scanTorch}]});$('#torchBtn').textContent=scanTorch?'Flash on':'Flash'}
+  catch(e){setStatus('Flash is not available on this camera.',true)}
+}
+function initScanner(){
+  $('#startCameraBtn').onclick=startScannerCamera;
+  $('#stopCameraBtn').onclick=()=>{stopScannerCamera();setStatus('Camera stopped.')};
+  $('#captureBtn').onclick=captureScanPage;
+  $('#switchCameraBtn').onclick=async()=>{scanFacing=scanFacing==='environment'?'user':'environment';await startScannerCamera()};
+  $('#torchBtn').onclick=toggleScanTorch;
+  $('#addScanPhotosBtn').onclick=()=>$('#scanPhotoInput').click();
+  $('#scanPhotoInput').onchange=e=>{addScanFiles(e.target.files);e.target.value=''};
+  $('#scanBrightness').oninput=e=>{const p=scanPages[selectedScan];if(p){p.brightness=+e.target.value;renderScanner()}};
+  $('#scanContrast').oninput=e=>{const p=scanPages[selectedScan];if(p){p.contrast=+e.target.value;renderScanner()}};
+  $('#applyFilterAllBtn').onclick=()=>{const p=scanPages[selectedScan];if(!p)return;scanPages.forEach(x=>{x.filter=p.filter;x.brightness=p.brightness;x.contrast=p.contrast});clearResult();renderScanner();setStatus('Filter applied to all pages.')};
+  $('#rotateScanBtn').onclick=()=>{const p=scanPages[selectedScan];if(p){p.rotation=(p.rotation+90)%360;clearResult();renderScanner()}};
+  $('#deleteScanBtn').onclick=()=>{if(!scanPages.length)return;scanPages.splice(selectedScan,1);selectedScan=Math.max(0,Math.min(selectedScan,scanPages.length-1));clearResult();renderScanner();renderFiles()};
+  const move=dir=>{const j=selectedScan+dir;if(j<0||j>=scanPages.length)return;[scanPages[selectedScan],scanPages[j]]=[scanPages[j],scanPages[selectedScan]];selectedScan=j;clearResult();renderScanner()};
+  $('#moveScanLeftBtn').onclick=()=>move(-1);$('#moveScanRightBtn').onclick=()=>move(1);
+}
+
 async function runTool(){
-  if(!currentTool||files.length<(currentTool.min||1))return;
+  if(!currentTool)return;
+  if(currentTool.id==='scan'&&!scanPages.length){setStatus('Capture or add at least one page first.',true);return}
+  if(currentTool.id!=='scan'&&files.length<(currentTool.min||1))return;
   clearResult();setStatus('Loading processing library…');setProgress(5);$('#runBtn').disabled=true;
-  const f=files[0], stem=baseName(f.name);
+  const f=files[0]||{name:'scan.pdf',size:0}, stem=baseName(f.name);
   try{
     const id=currentTool.id; let blob,name,note='';
     if(id==='merge'){
@@ -565,6 +766,20 @@ async function runTool(){
       try{const src=await loadPdf(f,true);blob=await savePdfBlob(await pdfFromPages(f,src.getPageIndices()));note='Password protection removed'}
       catch(e){setStatus('Opening with password and rebuilding…');blob=await savePdfBlob(await rasterizePdf(f,{quality:'high',password}));note='Unlocked by rasterizing pages'}
       name=outputName(`${stem}-unlocked.pdf`);
+    }
+
+    else if(id==='scan'){
+      const{PDFDocument}=await needPdfLib();const out=await PDFDocument.create();const margin=Math.max(0,+opt('margin')||0);
+      const q=opt('quality');const maxSide=q==='small'?1500:q==='high'?3000:2200;const jpeg=q==='small'?.68:q==='high'?.92:.84;
+      for(let i=0;i<scanPages.length;i++){
+        setStatus(`Exporting scanned page ${i+1} of ${scanPages.length}…`);setProgress(10+i/scanPages.length*82);
+        const canvas=renderScanCanvas(scanPages[i],maxSide);const jpg=await canvasBlob(canvas,'image/jpeg',jpeg);const img=await out.embedJpg(await jpg.arrayBuffer());
+        let W,H;if(opt('pageSize')==='original'){W=img.width*.75+margin*2;H=img.height*.75+margin*2}else{[W,H]=PAGE_SIZES[opt('pageSize')]||PAGE_SIZES.a4;if(img.width>img.height&&W<H)[W,H]=[H,W]}
+        const page=out.addPage([W,H]);const s=Math.min((W-margin*2)/img.width,(H-margin*2)/img.height);
+        page.drawImage(img,{x:(W-img.width*s)/2,y:(H-img.height*s)/2,width:img.width*s,height:img.height*s});
+      }
+      out.setTitle('Scanned document');out.setCreator('Hakimi PDF Tools');out.setProducer('Hakimi PDF Tools');
+      blob=await savePdfBlob(out);name=outputName('scanned-document.pdf');note=`${scanPages.length} scanned page${scanPages.length>1?'s':''}`;
     }
     else if(id==='imagesToPdf'){
       const{PDFDocument}=await needPdfLib();const out=await PDFDocument.create();const margin=Math.max(0,+opt('margin')||0);
@@ -771,9 +986,9 @@ async function runTool(){
 $('#search').addEventListener('input',renderTools);
 $('#chooseBtn').onclick=()=>$('#fileInput').click();
 $('#fileInput').onchange=e=>addFiles(e.target.files);
-$('#clearBtn').onclick=()=>{files=[];$('#fileInput').value='';clearResult();setStatus('');renderFiles()};
+$('#clearBtn').onclick=()=>{files=[];scanPages=[];selectedScan=0;stopScannerCamera();$('#fileInput').value='';clearResult();setStatus('');renderScanner();renderFiles()};
 $('#runBtn').onclick=runTool;
-$('#backBtn').onclick=()=>{$('#workspace').classList.remove('open');history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})};
+$('#backBtn').onclick=()=>{stopScannerCamera();$('#workspace').classList.remove('open');history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})};
 const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
@@ -781,7 +996,7 @@ drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 $('#aboutBtn').onclick=()=>$('#aboutModal').classList.add('open');
 $('#closeAbout').onclick=()=>$('#aboutModal').classList.remove('open');
 $('#aboutModal').addEventListener('click',e=>{if(e.target.id==='aboutModal')e.target.classList.remove('open')});
-renderFilters();renderTools();
+renderFilters();renderTools();initScanner();
 if(location.hash){const id=location.hash.slice(1);if(TOOLS.some(t=>t.id===id))selectTool(id)}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
