@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
 <body>
 <header class="topbar"><div class="topbar-in">
   <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span class="logo">ح</span><span><b>Hakimi PDF Tools</b><span>by Hakimi iTech · Mississauga, Canada</span></span></a>
-  <div class="top-actions"><span class="pill privacy">🔒 Files stay on your device</span><span class="pill">v1.0</span><button class="icon-btn" id="aboutBtn" aria-label="About">ⓘ</button></div>
+  <div class="top-actions"><span class="pill privacy">🔒 Files stay on your device</span><span class="pill">v1.0.1</span><button class="icon-btn" id="aboutBtn" aria-label="About">ⓘ</button></div>
 </div></header>
 
 <main class="wrap">
@@ -148,13 +148,13 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
     <div class="card"><h3>🗺️ Coming next</h3><ul><li>Visual page editor & thumbnails</li><li>Password-protect PDF (qpdf WASM)</li><li>Form filling & annotation tools</li><li>Optional LibreOffice backend for exact Office conversion</li></ul></div>
   </section>
 </main>
-<footer>Developed by <b>Taher Shabbiri — Hakimi iTech</b>, Mississauga, Canada<br><a href="https://github.com/taherms/hakimi-pdf-tools" target="_blank" rel="noopener">GitHub repository</a> · Hakimi PDF Tools v1.0</footer>
+<footer>Developed by <b>Taher Shabbiri — Hakimi iTech</b>, Mississauga, Canada<br><a href="https://github.com/taherms/hakimi-pdf-tools" target="_blank" rel="noopener">GitHub repository</a> · Hakimi PDF Tools v1.0.1</footer>
 
 <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div class="modal-card">
     <h2 id="aboutTitle">About Hakimi PDF Tools</h2>
-    <p><b>Version 1.0</b> · Developed by Taher Shabbiri — Hakimi iTech, Mississauga, Canada.</p>
-    <p>A free, private alternative to iLovePDF/Smallpdf-style tools, hosted on GitHub Pages and processed entirely in your browser.</p>
+    <p><b>Version 1.0.1</b> · Developed by Taher Shabbiri — Hakimi iTech, Mississauga, Canada.</p>
+    <p>A free, private PDF toolkit by Hakimi iTech, hosted on GitHub Pages and processed entirely in your browser.</p>
     <h3>Security & privacy</h3>
     <ul>
       <li>Your documents are not uploaded to a Hakimi server.</li>
@@ -169,7 +169,7 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 42px;line-height:1
 
 <script>
 'use strict';
-const VERSION='1.0';
+const VERSION='1.0.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtSize=n=>{if(!Number.isFinite(n))return'';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return `${n.toFixed(i?1:0)} ${u[i]}`};

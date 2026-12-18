@@ -1,4 +1,4 @@
-const CACHE = 'hakimi-pdf-tools-v1';
+const CACHE = 'hakimi-pdf-tools-v1.0.1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
